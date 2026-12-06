@@ -1,0 +1,1099 @@
+1. Identify and classify data types (structured, semi-structured, unstructured)
+
+import pandas as pd
+
+# Structured Data
+data = {
+    "Name": ["Rahul", "Amit", "Priya"],
+    "Age": [20, 21, 22],
+    "City": ["Mumbai", "Pune", "Delhi"]
+}
+
+df = pd.DataFrame(data)import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+
+n = 10000
+
+df = pd.DataFrame({
+    "Transaction_ID": range(1, n+1),
+    "Customer_ID": np.random.randint(1000, 5000, n),
+    "Product": np.random.choice(
+        ["Laptop", "Mobile", "Tablet", "Headphones"], n),
+    "Quantity": np.random.randint(1, 10, n),
+    "Price": np.random.randint(1000, 100000, n),
+    "City": np.random.choice(
+        ["Mumbai", "Pune", "Delhi", "Bangalore"], n)
+})
+
+display(df.head())
+
+print("Number of Rows:", df.shape[0])
+print("Number of Columns:", df.shape[1])
+print(df.info())
+print(df.describe())
+
+print("\n5Vs of Big Data")
+print("1. Volume: Large amount of data")
+print("2. Velocity: Data generated continuously")
+print("3. Variety: Different types of data")
+print("4. Veracity: Accuracy and quality of data")
+print("5. Value: Useful information from data")
+
+print("Structured Data:")
+print(df)
+
+# Semi-structured Data
+json_data = {
+    "Customer": [
+        {"Name": "Rahul", "Age": 20},
+        {"Name": "Amit", "Age": 21}
+    ]
+}
+
+print("\nSemi-structured Data:")
+print(json_data)
+
+# Unstructured Data
+text_data = "This is an example of unstructured text data."
+print("\nUnstructured Data:")
+print(text_data)
+
+
+
+
+
+
+
+
+
+
+2. Explore a large dataset and identify Big Data characteristics (5Vs)
+
+import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+
+n = 10000
+
+df = pd.DataFrame({
+    "Transaction_ID": range(1, n+1),
+    "Customer_ID": np.random.randint(1000, 5000, n),
+    "Product": np.random.choice(
+        ["Laptop", "Mobile", "Tablet", "Headphones"], n),
+    "Quantity": np.random.randint(1, 10, n),
+    "Price": np.random.randint(1000, 100000, n),
+    "City": np.random.choice(
+        ["Mumbai", "Pune", "Delhi", "Bangalore"], n)
+})
+
+display(df.head())
+
+print("Number of Rows:", df.shape[0])
+print("Number of Columns:", df.shape[1])
+print(df.info())
+print(df.describe())
+
+print("\n5Vs of Big Data")
+print("1. Volume: Large amount of data")
+print("2. Velocity: Data generated continuously")
+print("3. Variety: Different types of data")
+print("4. Veracity: Accuracy and quality of data")
+print("5. Value: Useful information from data")
+
+
+
+
+
+
+
+
+
+3. Import large CSV/Excel dataset into Excel/Python
+
+
+import pandas as pd
+
+# Import CSV file
+df = pd.read_csv("data.csv")
+
+print("CSV file imported successfully")
+display(df.head())
+
+# Import Excel file
+df = pd.read_excel("data.xlsx")
+
+print("Excel file imported successfully")
+display(df.head())
+
+
+
+
+
+
+
+
+
+
+4. Perform data cleaning (handling missing values)
+
+
+
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+
+print("Missing values per column:")
+print(df.isnull().sum())
+
+# Fill missing values
+df = df.fillna(0)
+
+print("\nAfter cleaning:")
+print(df.isnull().sum())
+
+
+
+
+
+
+
+
+
+
+
+5. Detect and remove duplicate records
+
+
+
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+
+duplicate_rows = df[df.duplicated()]
+
+print("Number of duplicate rows:", len(duplicate_rows))
+
+df = df.drop_duplicates()
+
+print("After removing duplicates:")
+display(df.head())
+
+
+
+
+
+
+
+
+
+6. Identify and handle outliers (basic statistical method)
+
+
+
+
+
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+
+Q1 = df["Price"].quantile(0.25)
+Q3 = df["Price"].quantile(0.75)
+
+IQR = Q3 - Q1
+
+lower_bound = Q1 - 1.5 * IQR
+upper_bound = Q3 + 1.5 * IQR
+
+outliers = df[
+    (df["Price"] < lower_bound) |
+    (df["Price"] > upper_bound)
+]
+
+print("Outliers:")
+display(outliers)
+
+df = df[
+    (df["Price"] >= lower_bound) &
+    (df["Price"] <= upper_bound)
+]
+
+print("Outliers removed successfully")
+
+
+
+
+
+
+
+
+
+7. Perform data transformation (column creation, formatting)
+
+
+import pandas as pd
+
+df = pd.read_csv("data.csv")
+
+df["Total_Price"] = df["Quantity"] * df["Price"]
+
+df["Price_Formatted"] = df["Price"].apply(
+    lambda x: f"₹{x:,.2f}"
+)
+
+display(df.head())
+
+
+
+
+
+
+
+
+8. Convert raw transaction data into structured format
+
+
+
+
+import pandas as pd
+
+raw_data = [
+    "T001,Rahul,Laptop,2,50000,Mumbai",
+    "T002,Amit,Mobile,1,25000,Pune",
+    "T003,Priya,Tablet,3,15000,Delhi",
+    "T004,Rohan,Headphones,2,3000,Mumbai"
+]
+
+columns = [
+    "Transaction_ID",
+    "Customer",
+    "Product",
+    "Quantity",
+    "Price",
+    "City"
+]
+
+structured_df = pd.DataFrame(
+    [row.split(",") for row in raw_data],
+    columns=columns
+)
+
+structured_df["Quantity"] = structured_df["Quantity"].astype(int)
+structured_df["Price"] = structured_df["Price"].astype(float)
+
+display(structured_df)
+
+
+
+
+
+9. Use Excel Power Query for data transformation
+This is an Excel practical, not a Python coding practical.
+
+Steps:
+1. Open Excel.
+2. Select Data → Get Data → From File.
+3. Import your CSV/Excel dataset.
+4. Select Transform Data.
+5. Remove Duplicates.
+6. Remove or replace missing values.
+7. Change column data types.
+8. Click Close & Load.
+
+
+
+
+
+
+10. Build a simple ETL pipeline using Excel/Python
+
+
+
+import pandas as pd
+
+# Extract
+df = pd.read_csv("data.csv")
+print("Extracted Data:")
+display(df.head())
+
+# Transform
+df["Revenue"] = df["Quantity"] * df["Price"]
+
+df = df.drop_duplicates()
+df = df.fillna(0)
+
+print("Transformed Data:")
+display(df.head())
+
+# Load
+df.to_csv("transformed_data.csv", index=False)
+
+print("ETL pipeline completed successfully")
+
+
+
+
+
+
+
+
+Practical 2: Data Analysis & KPI Development
+1. Perform descriptive statistics (mean, median, variance)
+
+
+
+
+import pandas as pd
+
+data = {
+    "Sales": [10000, 20000, 30000, 40000, 50000],
+    "Profit": [2000, 5000, 8000, 10000, 12000],
+    "Quantity": [10, 20, 30, 40, 50]
+}
+
+df = pd.DataFrame(data)
+
+print("Mean:")
+print(df.mean())
+
+print("\nMedian:")
+print(df.median())
+
+print("\nVariance:")
+print(df.var())
+
+print("\nDescriptive Statistics:")
+print(df.describe())
+
+
+
+
+
+
+
+2. Analyze sales dataset (revenue, profit trends)
+
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Product": ["Laptop", "Phone", "Tablet"],
+    "Sales": [420000, 360000, 220000],
+    "Cost": [300000, 270000, 160000]
+}
+
+df = pd.DataFrame(data)
+
+df["Profit"] = df["Sales"] - df["Cost"]
+
+print(df)
+
+plt.bar(df["Product"], df["Sales"])
+plt.title("Sales by Product")
+plt.xlabel("Product")
+plt.ylabel("Sales")
+plt.show()
+
+
+
+
+
+
+3. Calculate financial KPIs
+
+
+
+import pandas as pd
+
+data = {
+    "Sales": [100000, 150000, 200000],
+    "Cost": [60000, 90000, 120000]
+}
+
+df = pd.DataFrame(data)
+
+total_sales = df["Sales"].sum()
+total_cost = df["Cost"].sum()
+
+profit = total_sales - total_cost
+profit_margin = (profit / total_sales) * 100
+
+print("Total Sales:", total_sales)
+print("Total Cost:", total_cost)
+print("Total Profit:", profit)
+print("Profit Margin:", profit_margin, "%")
+
+
+
+
+
+
+4. Customer analysis
+
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Customer": ["A", "B", "C", "D"],
+    "Purchases": [4, 3, 3, 2]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+
+plt.bar(df["Customer"], df["Purchases"])
+plt.title("Customer Purchase Frequency")
+plt.xlabel("Customer")
+plt.ylabel("Number of Purchases")
+plt.show()
+
+
+
+
+
+
+5. Perform trend analysis using time-series data
+
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Date": pd.date_range("2026-01-01", periods=6, freq="MS"),
+    "Sales": [120000, 90000, 50000, 120000, 60000, 75000]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+
+plt.plot(df["Date"], df["Sales"], marker="o")
+plt.title("Sales Trend Over Time")
+plt.xlabel("Date")
+plt.ylabel("Sales")
+plt.xticks(rotation=45)
+plt.show()
+
+
+
+
+
+
+6. Perform correlation analysis between variables
+
+
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+data = {
+    "Quantity": [10, 20, 30, 40, 50],
+    "Sales": [100, 200, 300, 400, 500],
+    "Cost": [50, 100, 150, 200, 250],
+    "Profit": [50, 100, 150, 200, 250]
+}
+
+df = pd.DataFrame(data)
+
+correlation = df.corr()
+
+print(correlation)
+
+sns.heatmap(correlation, annot=True)
+plt.title("Correlation Matrix")
+plt.show()
+
+
+
+
+
+
+
+7. Identify top-performing products/customers
+
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Product": ["Laptop", "Phone", "Tablet"],
+    "Revenue": [420000, 360000, 220000]
+}
+
+df = pd.DataFrame(data)
+
+top_products = df.sort_values(
+    by="Revenue", ascending=False
+)
+
+print("Top Performing Products:")
+print(top_products)
+
+plt.bar(top_products["Product"], top_products["Revenue"])
+plt.title("Product Performance")
+plt.xlabel("Product")
+plt.ylabel("Revenue")
+plt.show()
+
+
+
+
+
+8. Cost analysis and expense breakdown
+
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Product": ["Laptop", "Phone", "Tablet"],
+    "Cost": [310000, 270000, 160000]
+}
+
+df = pd.DataFrame(data)
+
+print("Total Cost:", df["Cost"].sum())
+
+plt.bar(df["Product"], df["Cost"])
+plt.title("Cost by Product")
+plt.xlabel("Product")
+plt.ylabel("Cost")
+plt.show()
+
+
+
+
+
+
+
+
+
+
+9. Break-even analysis
+
+
+
+fixed_cost = 50000
+selling_price = 1000
+variable_cost = 500
+
+contribution = selling_price - variable_cost
+
+break_even_units = fixed_cost / contribution
+
+print("Fixed Cost:", fixed_cost)
+print("Selling Price:", selling_price)
+print("Variable Cost:", variable_cost)
+print("Break Even Units:", break_even_units)
+
+
+
+
+
+
+
+
+
+
+10. Generate summary report for business decision-making
+
+
+
+
+
+import pandas as pd
+
+data = {
+    "Product": ["Laptop", "Phone", "Tablet"],
+    "Sales": [420000, 360000, 220000],
+    "Cost": [300000, 270000, 160000]
+}
+
+df = pd.DataFrame(data)
+
+df["Profit"] = df["Sales"] - df["Cost"]
+
+print("BUSINESS SUMMARY REPORT")
+print("-----------------------")
+
+print("Total Sales:", df["Sales"].sum())
+print("Total Cost:", df["Cost"].sum())
+print("Total Profit:", df["Profit"].sum())
+
+print("\nTop Product:")
+print(df.loc[df["Sales"].idxmax(), "Product"])
+
+
+
+Practical 3: Data Visualization
+1. Create bar chart for comparative analysis
+
+
+
+
+import matplotlib.pyplot as plt
+
+students = ["A", "B", "C", "D", "E"]
+marks = [85, 72, 90, 65, 78]
+
+plt.bar(students, marks)
+
+plt.title("Student Marks Comparison")
+plt.xlabel("Students")
+plt.ylabel("Marks")
+
+plt.show()
+
+
+
+
+
+
+2. Create line chart for time-series trends
+
+
+
+import matplotlib.pyplot as plt
+
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+sales = [120, 150, 135, 180, 200, 220]
+
+plt.plot(months, sales, marker="o")
+
+plt.title("Monthly Sales Trend")
+plt.xlabel("Month")
+plt.ylabel("Sales")
+plt.grid()
+
+plt.show()
+
+
+
+
+
+
+3. Create pie chart for composition analysis
+
+
+
+import matplotlib.pyplot as plt
+
+categories = ["Electronics", "Clothing", "Food", "Books"]
+sales = [40, 25, 20, 15]
+
+plt.pie(
+    sales,
+    labels=categories,
+    autopct="%1.1f%%"
+)
+
+plt.title("Sales Composition by Category")
+plt.show()
+
+
+
+
+
+
+4. Create histogram for distribution analysis
+
+
+
+
+
+import matplotlib.pyplot as plt
+
+marks = [65, 70, 75, 80, 85, 90, 75, 80, 95, 85]
+
+plt.hist(marks, bins=5, edgecolor="black")
+
+plt.title("Distribution of Student Marks")
+plt.xlabel("Marks")
+plt.ylabel("Frequency")
+
+plt.show()
+
+
+
+
+
+
+
+
+
+5. Create scatter plot for relationship analysis
+
+
+
+
+import matplotlib.pyplot as plt
+
+study_hours = [3, 4, 5, 6, 7, 8]
+marks = [65, 70, 78, 85, 90, 92]
+
+plt.scatter(study_hours, marks)
+
+plt.title("Study Hours vs Marks")
+plt.xlabel("Study Hours")
+plt.ylabel("Marks")
+
+plt.show()
+
+
+
+
+
+
+
+
+
+6. Create heatmap for correlation visualization
+
+
+
+
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+data = {
+    "Marks": [65, 70, 78, 85, 90],
+    "Study_Hours": [3, 4, 5, 6, 7],
+    "Attendance": [60, 65, 75, 85, 95]
+}
+
+df = pd.DataFrame(data)
+
+correlation = df.corr()
+
+sns.heatmap(correlation, annot=True)
+
+plt.title("Correlation Heatmap")
+plt.show()
+
+
+
+
+
+
+
+
+Practical 4: Dashboard Development (Power BI/Tableau)
+Your journal contains four experiments. The screenshots demonstrate Power BI, but since you're learning Tableau, here are the equivalent Tableau procedures.
+1. Import dataset into Tableau
+Steps:
+1. Open Tableau Public.
+2. Select Microsoft Excel or Text File.
+3. Import your dataset.
+4. Check the data types.
+5. Open Sheet 1.
+2. Create KPI cards (Revenue, Profit, Growth)
+Create these calculated fields:
+
+Total Revenue
+SUM([Revenue])
+
+
+Total Profit
+SUM([Profit])
+
+
+Profit Growth
+(SUM([Profit]) - LOOKUP(SUM([Profit]), -1))
+/
+ABS(LOOKUP(SUM([Profit]), -1))
+
+
+Drag these fields into separate worksheets using Text in the Marks card.
+3. Build interactive dashboard with filters/slicers
+1. Create a bar chart for sales by category.
+2. Create a line chart for monthly revenue.
+3. Create a chart for profit by region.
+4. Click New Dashboard.
+5. Drag all worksheets into the dashboard.
+6. Add Region, Category and Date filters.
+7. Select Apply to Worksheets to make filters work across charts.
+4. Perform drill-down and drill-through analysis
+Drill-down:
+1. Drag Country into Rows.
+2. Drag State below Country.
+3. Drag City below State.
+4. Create a hierarchy using Country, State and City.
+5. Click the + icon to drill down.
+Drill-through:
+1. Create a detailed worksheet containing customer or transaction information.
+2. Add it to your dashboard.
+3. Use dashboard filter actions to show details based on the selected chart.
+
+
+
+
+
+
+
+Practical 5: Industry Applications
+1. Design executive dashboard for business performance
+
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+
+data = {
+    "Month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "Sales": [120000, 135000, 150000, 145000, 175000, 190000],
+    "Cost": [80000, 85000, 90000, 88000, 100000, 110000],
+    "Orders": [120, 135, 150, 145, 175, 190]
+}
+
+df = pd.DataFrame(data)
+
+df["Profit"] = df["Sales"] - df["Cost"]
+
+df["Profit_Margin"] = (
+    df["Profit"] / df["Sales"]
+) * 100
+
+print("Total Sales:", df["Sales"].sum())
+print("Total Cost:", df["Cost"].sum())
+print("Total Profit:", df["Profit"].sum())
+
+plt.figure(figsize=(10, 5))
+
+plt.plot(df["Month"], df["Sales"], marker="o", label="Sales")
+plt.plot(df["Month"], df["Profit"], marker="o", label="Profit")
+
+plt.title("Business Performance")
+plt.xlabel("Month")
+plt.ylabel("Amount")
+plt.legend()
+plt.grid()
+
+plt.show()
+
+
+
+
+
+
+2. Analyze banking transaction dataset for fraud patterns (basic logic)
+
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Transaction_ID": range(1, 8),
+    "Amount": [500, 1200, 15000, 700, 25000, 300, 18000],
+    "Location": ["Mumbai", "Mumbai", "Delhi", "Mumbai",
+                 "USA", "Mumbai", "UK"],
+    "Failed_Attempts": [0, 1, 2, 0, 5, 0, 3]
+}
+
+df = pd.DataFrame(data)
+
+df["High_Amount"] = df["Amount"] > 10000
+df["Multiple_Failures"] = df["Failed_Attempts"] >= 3
+df["Foreign_Transaction"] = ~df["Location"].isin(["Mumbai"])🤣
+
+df["Fraud_Risk"] = (
+    df["High_Amount"] |
+    df["Multiple_Failures"] |
+    df["Foreign_Transaction"]
+)
+
+print("Potentially Suspicious Transactions:")
+print(df[df["Fraud_Risk"] == True])
+
+print("Potential Fraud Transactions:",
+      df["Fraud_Risk"].sum())
+
+plt.bar(df["Transaction_ID"], df["Amount"])
+
+plt.title("Banking Transaction Analysis")
+plt.xlabel("Transaction ID")
+plt.ylabel("Transaction Amount")
+
+plt.show()
+
+
+
+
+3. Build financial analytics dashboard (profit, cost, revenue)
+
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "Revenue": [100000, 120000, 135000, 150000, 160000, 180000],
+    "Cost": [70000, 75000, 85000, 90000, 95000, 105000]
+}
+
+df = pd.DataFrame(data)
+
+df["Profit"] = df["Revenue"] - df["Cost"]
+
+df["Profit_Margin"] = (
+    df["Profit"] / df["Revenue"]
+) * 100
+
+print("Total Revenue:", df["Revenue"].sum())
+print("Total Cost:", df["Cost"].sum())
+print("Total Profit:", df["Profit"].sum())
+
+plt.plot(df["Month"], df["Revenue"], marker="o", label="Revenue")
+plt.plot(df["Month"], df["Cost"], marker="o", label="Cost")
+
+plt.title("Revenue vs Cost")
+plt.xlabel("Month")
+plt.ylabel("Amount")
+plt.legend()
+plt.grid()
+
+plt.show()
+
+plt.bar(df["Month"], df["Profit"])
+
+plt.title("Monthly Profit")
+plt.xlabel("Month")
+plt.ylabel("Profit")
+
+plt.show()
+
+
+
+
+
+
+4. Perform customer segmentation dashboard
+
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Customer_ID": [1, 2, 3, 4, 5, 6],
+    "Age": [22, 25, 35, 40, 28, 50],
+    "Income": [25000, 30000, 70000, 90000, 45000, 100000],
+    "Spending_Score": [30, 40, 70, 85, 50, 90]
+}
+
+df = pd.DataFrame(data)
+
+def segment(row):
+    if row["Income"] >= 80000 and row["Spending_Score"] >= 80:
+        return "Premium"
+    elif row["Income"] >= 50000 and row["Spending_Score"] >= 60:
+        return "Regular"
+    else:
+        return "Budget"
+
+df["Segment"] = df.apply(segment, axis=1)
+
+print(df)
+
+segment_count = df["Segment"].value_counts()
+
+segment_count.plot(kind="bar")
+
+plt.title("Customer Segmentation")
+plt.xlabel("Customer Segment")
+plt.ylabel("Number of Customers")
+
+plt.show()
+
+for segment_name in df["Segment"].unique():
+    temp = df[df["Segment"] == segment_name]
+    plt.scatter(
+        temp["Income"],
+        temp["Spending_Score"],
+        label=segment_name
+    )
+
+plt.xlabel("Income")
+plt.ylabel("Spending Score")
+plt.title("Customer Segmentation Analysis")
+plt.legend()
+plt.show()
+
+
+
+
+
+
+
+
+5. Prepare data storytelling presentation (insights + recommendations)
+
+
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "Revenue": [100000, 110000, 125000, 120000, 150000, 170000],
+    "Cost": [80000, 82000, 90000, 95000, 100000, 110000],
+    "Customers": [100, 110, 125, 120, 145, 160]
+}
+
+df = pd.DataFrame(data)
+
+df["Profit"] = df["Revenue"] - df["Cost"]
+
+print("Total Revenue:", df["Revenue"].sum())
+print("Total Cost:", df["Cost"].sum())
+print("Total Profit:", df["Profit"].sum())
+print("Total Customers:", df["Customers"].sum())
+
+plt.plot(
+    df["Month"],
+    df["Revenue"],
+    marker="o"
+)
+
+plt.title("Revenue Growth")
+plt.xlabel("Month")
+plt.ylabel("Revenue")
+plt.grid()
+plt.show()
+
+plt.bar(df["Month"], df["Profit"])
+
+plt.title("Monthly Profit")
+plt.xlabel("Month")
+plt.ylabel("Profit")
+plt.show()
+
+highest_revenue_month = df.loc[
+    df["Revenue"].idxmax(), "Month"
+]
+
+highest_profit_month = df.loc[
+    df["Profit"].idxmax(), "Month"
+]
+
+print("Highest Revenue Month:", highest_revenue_month)
+print("Highest Profit Month:", highest_profit_month)
+
+
+
+
